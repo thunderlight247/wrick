@@ -1,0 +1,141 @@
+@import "tailwindcss";
+
+/*
+  Wrick tokens
+  - paper   #F5F6F2  cool off-white, the colour of tent canvas in daylight
+  - ink     #1D201C  green-tinted near-black for text
+  - muted   #676B63  secondary text
+  - line    neutral-200/60 hairlines
+  - lawn    #3E6B3A  the single accent, taken from the garden lawn
+*/
+@theme {
+  --color-paper: #f5f6f2;
+  --color-ink: #1d201c;
+  --color-muted: #676b63;
+  --color-lawn: #3e6b3a;
+  --color-lawn-deep: #2f5430;
+  --color-lawn-soft: #e6ece2;
+
+  --font-display: var(--font-gloock), Georgia, "Times New Roman", serif;
+  --font-sans: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+
+  /* Modular scale, ratio 1.25 from 1rem, with a larger display step */
+  --text-display: clamp(2.75rem, 1.6rem + 5.2vw, 6.25rem);
+  --text-display--line-height: 0.98;
+  --text-display--letter-spacing: -0.025em;
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: auto; /* Lenis handles smoothing */
+  }
+
+  body {
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-feature-settings: "ss01", "cv11";
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    font-weight: 400;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-lawn);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  ::selection {
+    background: var(--color-lawn);
+    color: var(--color-paper);
+  }
+
+  /* Anchor targets clear the sticky navbar */
+  section[id] {
+    scroll-margin-top: 5rem;
+  }
+}
+
+/* Lenis recommended styles */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+/* Range input styled with the accent */
+.range-lawn {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 2.75rem;
+  background: transparent;
+  cursor: pointer;
+}
+.range-lawn::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 999px;
+  background: linear-gradient(
+    to right,
+    var(--color-lawn) var(--fill, 50%),
+    rgb(229 229 229) var(--fill, 50%)
+  );
+}
+.range-lawn::-moz-range-track {
+  height: 4px;
+  border-radius: 999px;
+  background: rgb(229 229 229);
+}
+.range-lawn::-moz-range-progress {
+  height: 4px;
+  border-radius: 999px;
+  background: var(--color-lawn);
+}
+.range-lawn::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 22px;
+  height: 22px;
+  margin-top: -9px;
+  border-radius: 999px;
+  background: var(--color-paper);
+  border: 2px solid var(--color-lawn);
+  box-shadow: 0 1px 3px rgb(29 32 28 / 0.2);
+}
+.range-lawn::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border-radius: 999px;
+  background: var(--color-paper);
+  border: 2px solid var(--color-lawn);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
